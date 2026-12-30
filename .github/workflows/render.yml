@@ -1,0 +1,17 @@
+name: Render
+on: [push, workflow_dispatch]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow
+      - run: python tes3d.py
+      - run: ffmpeg -framerate 15 -i frame/%03d.png -c:v libx264 -pix_fmt yuv420p v3.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: v3.mp4
