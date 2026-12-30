@@ -10,7 +10,7 @@ jobs:
           python-version: '3.11'
       - run: pip install pillow
       - run: python tes3d.py
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg &&  ffmpeg -framerate 15 -i frame/%03d.png -c:v libx264 -pix_fmt yuv420p v3.mp4 && curl -F "reqtype=fileupload" -F "fileToUpload=@v3.mp4" https://catbox.moe/user/api.php >> $GITHUB_STEP_SUMMARY
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg &&  ffmpeg -framerate 15 -i frame/%03d.png -c:v libx264 -pix_fmt yuv420p v3.mp4 && curl -F "reqtype=fileupload" -F "fileToUpload=@v3.mp4" https://catbox.moe/user/api.php | tee -a $GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@v4
         with:
           name: video
